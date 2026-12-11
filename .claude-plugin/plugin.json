@@ -1,0 +1,7 @@
+{
+  "name": "output-style-picker",
+  "version": "0.1.0",
+  "description": "Pick your output style from an animated dropdown. Ships with ASD-STE100 (80%) as the default, with per-session off switch.",
+  "license": "MIT",
+  "types": "./types/index.d.ts"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "output-style-picker",
+  "owner": { "name": "Emadol" },
+  "plugins": [
+    {
+      "name": "output-style-picker",
+      "source": "./",
+      "description": "Animated dropdown to pick the output style. Default: ASD-STE100 (80%). Per-session off switch."
+    }
+  ]
+}
