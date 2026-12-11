@@ -2,9 +2,9 @@ import { expect, test } from 'claude-code/testing'
 
 const PANE = {
   plugin: 'output-style-picker',
-  component: 'Pane',
+  component: 'AbovePrompt',
   requestId: 'output-style-picker',
-  props: { title: 'Output style', isFocused: false, bodyColumns: 50, placement: 'dock', scroll: { offset: 0, bodyRows: 20 }, view: {} },
+  props: { hasSurvey: false, isCollapsed: false, isWorking: false, maxRows: 12, bodyColumns: 80, scroll: { offset: 0, bodyRows: 11 }, view: {} },
 } as const
 
 test('the pane shows the default style and opens the dropdown', async ($, on) => {

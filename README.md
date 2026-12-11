@@ -27,12 +27,12 @@ Poi riavvia la sessione (o ricarica i plugin).
 
 | Comando | Effetto |
 |---|---|
-| `/style` | Apre il pannello con il menù a tendina |
+| `/style` | Apre il banda sopra il prompt con il menù a tendina |
 | `/style ste-80` | Imposta lo stile per questa sessione |
 | `/style off` | Toglie lo stile solo per questa sessione |
 | `/style default concise` | Cambia il predefinito per le sessioni future |
 
-Nel pannello: clicca la tendina, scegli uno stile (le voci compaiono una alla volta), poi usa **★ Set as default** per renderlo permanente. La ★ accanto a una voce indica il predefinito.
+Nella banda: clicca la tendina, scegli uno stile (le voci compaiono una alla volta), poi usa **★ Set as default** per renderlo permanente. La ★ accanto a una voce indica il predefinito.
 
 ## Stili inclusi
 

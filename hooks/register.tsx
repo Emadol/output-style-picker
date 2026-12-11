@@ -3,7 +3,6 @@ import type { Register } from 'claude-code'
 
 import { FALLBACK, OFF, STYLES } from './styles'
 
-const PANE = 'output-style-picker'
 const active = atom({ plugin: 'output-style-picker', key: 'active' } as const, 'ste-80', { shape: 'active-1' })
 const isOpen = atom({ plugin: 'output-style-picker', key: 'isOpen' } as const, false, { shape: 'open-1' })
 const reveal = atom({ plugin: 'output-style-picker', key: 'reveal' } as const, 0, { shape: 'reveal-1' })
@@ -48,8 +47,10 @@ export const register: Register = on => {
   on('command.run', { command: 'style' }, async ($, e: any) => {
     const [a, b] = String(e.args ?? '').trim().split(/\s+/).filter(Boolean)
     if (!a) {
-      await $.ui.open({ id: PANE, title: 'Output style' })
-      return { text: 'Output style menu opened.' }
+      await update($, isOpen, x => !x)
+      await update($, reveal, () => 0)
+      if (await read($, isOpen)) animate($)
+      return { text: 'Output style menu toggled (band above the prompt).' }
     }
     if (a === 'off') {
       await choose($, OFF)
@@ -80,7 +81,8 @@ export const register: Register = on => {
     }
   })
 
-  on('ui.render', { component: 'Pane', requestId: PANE }, async ($, e) => {
+  on('ui.render', { component: 'AbovePrompt' }, async ($, e, next) => {
+    if (e.props.hasSurvey) return next(e)
     const { Box, Text, Button } = $.ui.resolve(e)
     const cur = await read($, active)
     const open = await read($, isOpen)
@@ -90,55 +92,51 @@ export const register: Register = on => {
     const accent = style?.color ?? 'gray'
 
     const toggle = async () => {
-      const next = !(await read($, isOpen))
-      await update($, isOpen, () => next)
+      const willOpen = !(await read($, isOpen))
+      await update($, isOpen, () => willOpen)
       await update($, reveal, () => 0)
-      if (next) animate($)
+      if (willOpen) animate($)
     }
 
     return (
-      <Box flexDirection="column" gap={1} padding={1}>
-        <Text bold color={accent}>✦ Output style</Text>
-
-        <Button key="toggle" onPress={toggle}>
-          <Box key="toggle-box" borderStyle="round" borderColor={accent} paddingX={1} justifyContent="space-between"
-            hover={{ borderColor: 'white' }}>
-            <Text bold color={accent}>{style ? style.label : 'Off (default Claude)'}</Text>
-            <Text dimColor>{open ? ' ▴' : ' ▾'}</Text>
-          </Box>
-        </Button>
-
+      <Box flexDirection="column">
         {open && (
-          <Box flexDirection="column">
+          <Box flexDirection="column" borderStyle="round" borderColor={accent} paddingX={1}>
             {STYLES.slice(0, shown).map(s => (
               <Button key={`pick:${s.id}`} onPress={() => choose($, s.id)}>
-                <Box key={`row:${s.id}`} paddingX={1} gap={1} hover={{ backgroundColor: 'gray' }}>
+                <Box key={`row:${s.id}`} gap={1} hover={{ backgroundColor: 'gray' }}>
                   <Text color={s.color}>{s.id === cur ? '●' : '○'}</Text>
-                  <Box flexDirection="column">
-                    <Text bold color={s.color}>{s.label}{s.id === def ? '  ★' : ''}</Text>
-                    <Text dimColor>{s.hint}</Text>
-                  </Box>
+                  <Text bold color={s.color}>{s.label}{s.id === def ? ' ★' : ''}</Text>
+                  <Text dimColor>{s.hint}</Text>
                 </Box>
               </Button>
             ))}
             {shown >= STYLES.length && (
               <Button key="pick:off" onPress={() => choose($, OFF)}>
-                <Box key="off-row" paddingX={1} gap={1} hover={{ backgroundColor: 'gray' }}>
+                <Box key="off-row" gap={1} hover={{ backgroundColor: 'gray' }}>
                   <Text>{cur === OFF ? '●' : '○'}</Text>
-                  <Text dimColor>Off for this session</Text>
+                  <Text dimColor>Off for this session only</Text>
                 </Box>
               </Button>
             )}
           </Box>
         )}
 
-        <Box flexDirection="column">
-          {style && (
-            <Button key="make-default" onPress={async () => { await $.store.set('default', style.id); await update($, active, x => x) }}>
-              <Text color="yellow">★ Set “{style.label}” as default for future sessions</Text>
+        <Box gap={2}>
+          <Button key="toggle" onPress={toggle}>
+            <Box key="toggle-box" gap={1} hover={{ backgroundColor: 'gray' }}>
+              <Text color={accent}>✦</Text>
+              <Text bold color={accent}>{style ? style.label : 'Style off'}</Text>
+              <Text dimColor>{open ? '▴' : '▾'}</Text>
+            </Box>
+          </Button>
+          {style && style.id !== def && (
+            <Button key="make-default" onPress={async () => { await $.store.set('default', style.id); await update($, isOpen, x => x) }}>
+              <Text color="yellow">★ make default</Text>
             </Button>
           )}
-          <Text dimColor>Saved default: {find(def)?.label}. “Off” affects this session only.</Text>
+          {style && style.id === def && <Text dimColor>★ default</Text>}
+          {!style && <Text dimColor>off this session only</Text>}
         </Box>
       </Box>
     )
