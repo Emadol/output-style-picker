@@ -36,7 +36,7 @@ export const register: Register = on => {
   on('session.start', async ($, e, next) => {
     await $.command.register({
       name: 'style',
-      description: 'Output style: /style (menu), /style <id>, /style off, /style default <id>',
+      description: 'Stile di risposta: /style (menu), /style <id>, /style off, /style default <id>',
     })
     await update($, active, () => FALLBACK)
     const d = await savedDefault($)
@@ -50,22 +50,22 @@ export const register: Register = on => {
       await update($, isOpen, x => !x)
       await update($, reveal, () => 0)
       if (await read($, isOpen)) animate($)
-      return { text: 'Output style menu toggled (band above the prompt).' }
+      return { text: 'Menù dello stile aperto/chiuso (banda sopra il prompt).' }
     }
     if (a === 'off') {
       await choose($, OFF)
-      return { text: 'Output style OFF for this session only. The saved default is unchanged.' }
+      return { text: 'Stile disattivato solo per questa sessione. Il predefinito salvato non cambia.' }
     }
     if (a === 'default') {
-      if (!b || !find(b)) return { text: `Usage: /style default <${STYLES.map(s => s.id).join('|')}>` }
+      if (!b || !find(b)) return { text: `Uso: /style default <${STYLES.map(s => s.id).join('|')}>` }
       await $.store.set('default', b)
-      return { text: `Default for future sessions: ${b}.` }
+      return { text: `Predefinito per le prossime sessioni: ${b}.` }
     }
     if (find(a)) {
       await choose($, a)
-      return { text: `Output style for this session: ${a}.` }
+      return { text: `Stile per questa sessione: ${a}.` }
     }
-    return { text: `Unknown style. Use: ${STYLES.map(s => s.id).join(', ')}, off.` }
+    return { text: `Stile sconosciuto. Usa: ${STYLES.map(s => s.id).join(', ')}, off.` }
   })
 
   // Add the chosen style as the last section of the system prompt.
@@ -76,7 +76,7 @@ export const register: Register = on => {
     return {
       sections: [
         ...out.sections,
-        { id: 'output-style-picker:style', text: `# Output style: ${style.label}\n${style.prompt}`, scope: 'session' as const },
+        { id: 'output-style-picker:style', text: `# Stile di risposta: ${style.label}\n${style.prompt}`, scope: 'session' as const },
       ],
     }
   })
@@ -115,7 +115,7 @@ export const register: Register = on => {
               <Button key="pick:off" onPress={() => choose($, OFF)}>
                 <Box key="off-row" gap={1} hover={{ backgroundColor: 'gray' }}>
                   <Text>{cur === OFF ? '●' : '○'}</Text>
-                  <Text dimColor>Off for this session only</Text>
+                  <Text dimColor>Disattiva solo per questa sessione</Text>
                 </Box>
               </Button>
             )}
@@ -126,17 +126,17 @@ export const register: Register = on => {
           <Button key="toggle" onPress={toggle}>
             <Box key="toggle-box" gap={1} hover={{ backgroundColor: 'gray' }}>
               <Text color={accent}>✦</Text>
-              <Text bold color={accent}>{style ? style.label : 'Style off'}</Text>
+              <Text bold color={accent}>{style ? style.label : 'Stile disattivato'}</Text>
               <Text dimColor>{open ? '▴' : '▾'}</Text>
             </Box>
           </Button>
           {style && style.id !== def && (
             <Button key="make-default" onPress={async () => { await $.store.set('default', style.id); await update($, isOpen, x => x) }}>
-              <Text color="yellow">★ make default</Text>
+              <Text color="yellow">★ imposta come predefinito</Text>
             </Button>
           )}
-          {style && style.id === def && <Text dimColor>★ default</Text>}
-          {!style && <Text dimColor>off this session only</Text>}
+          {style && style.id === def && <Text dimColor>★ predefinito</Text>}
+          {!style && <Text dimColor>disattivato solo in questa sessione</Text>}
         </Box>
       </Box>
     )

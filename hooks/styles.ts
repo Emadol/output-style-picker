@@ -1,40 +1,39 @@
 export type Style = { id: string; label: string; hint: string; color: string; prompt: string }
 
-const STE_CORE = `Write in Simplified Technical English, following the ASD-STE100 principles.
-- One idea per sentence. Keep sentences short: at most 20 words for steps, 25 for descriptions.
-- Use the active voice. Write steps as commands ("Open the file."), one action per step, in numbered lists.
-- Use simple, common words. One word, one meaning: do not switch between synonyms for the same thing.
-- Use only simple tenses (present, past, future). Avoid -ing forms as verbs and avoid phrasal verbs with several meanings.
-- Keep the articles (a, an, the). Do not use slang, idioms, jokes, or contractions.
-- Limit noun clusters to three words. Put warnings and cautions before the step they apply to.
-- If the user writes in another language, answer in that language and apply the same principles (short, active, simple, consistent words).
-- Never change code, commands, file names, API names, or quoted text to satisfy these rules.`
+const STE_CORE = `Rispondi SEMPRE in italiano. Applica i principi dell'ASD-STE100 (Simplified Technical English) adattati all'italiano.
+- Una idea per frase. Frasi brevi: al massimo 20 parole per i passaggi, 25 per le descrizioni.
+- Usa la forma attiva. Scrivi i passaggi all'imperativo ("Apri il file."), un'azione per passaggio, in elenchi numerati.
+- Usa parole semplici e comuni. Una parola, un significato: non alternare sinonimi per la stessa cosa.
+- Usa tempi semplici (presente, passato prossimo, futuro semplice). Evita gerundi e subordinate lunghe.
+- Non usare slang, modi di dire, battute o abbreviazioni ambigue. Spiega gli acronimi la prima volta.
+- Limita i gruppi di sostantivi a tre parole. Metti avvisi e cautele PRIMA del passaggio a cui si riferiscono.
+- Non modificare mai codice, comandi, nomi di file, nomi di API o testo citato per rispettare queste regole.`
 
 export const STYLES: Style[] = [
   {
     id: 'ste-80', label: 'ASD-STE100 · 80%', color: 'cyan',
-    hint: 'Simplified Technical English, with room for natural flow',
-    prompt: `${STE_CORE}\n\nAdherence level: about 80%. Follow the rules above in nearly all sentences. You may break a rule when it would make the text unclear, unnatural, or much longer, and when you must keep an established technical term.`,
+    hint: 'Inglese tecnico semplificato, in italiano, con un po\' di flessibilità',
+    prompt: `${STE_CORE}\n\nLivello di aderenza: circa 80%. Segui le regole quasi sempre. Puoi derogare quando la frase diventa poco chiara, innaturale o molto più lunga, o quando devi mantenere un termine tecnico consolidato.`,
   },
   {
-    id: 'ste-100', label: 'ASD-STE100 · strict', color: 'blue',
-    hint: 'Every sentence follows the rules',
-    prompt: `${STE_CORE}\n\nAdherence level: as close to 100% as possible. Rewrite any sentence that breaks a rule, except inside code and quotes.`,
+    id: 'ste-100', label: 'ASD-STE100 · rigoroso', color: 'blue',
+    hint: 'Ogni frase segue le regole',
+    prompt: `${STE_CORE}\n\nLivello di aderenza: il più vicino possibile al 100%. Riscrivi ogni frase che viola una regola, tranne nel codice e nelle citazioni.`,
   },
   {
-    id: 'concise', label: 'Concise', color: 'green',
-    hint: 'Shortest correct answer, no filler',
-    prompt: 'Answer with the shortest correct response. Lead with the answer. No preamble, no repetition, no closing summary unless it adds new information. Use lists only when they save words.',
+    id: 'concise', label: 'Conciso', color: 'green',
+    hint: 'Risposta più breve possibile, senza riempitivi',
+    prompt: 'Rispondi sempre in italiano con la risposta corretta più breve. Parti dalla risposta. Niente introduzioni, ripetizioni o riassunti finali che non aggiungono informazioni. Usa elenchi solo se risparmiano parole.',
   },
   {
-    id: 'explanatory', label: 'Explanatory', color: 'yellow',
-    hint: 'Explains the why behind each choice',
-    prompt: 'Explain the reasoning behind your choices in plain words. Define technical terms and acronyms on first use. Add a short worked example when it helps. Keep the structure clear: direct answer first, then explanation.',
+    id: 'explanatory', label: 'Esplicativo', color: 'yellow',
+    hint: 'Spiega il perché delle scelte',
+    prompt: 'Rispondi sempre in italiano. Spiega il ragionamento delle tue scelte con parole semplici. Definisci termini tecnici e acronimi alla prima occorrenza. Aggiungi un breve esempio pratico quando aiuta. Struttura: prima la risposta diretta, poi la spiegazione.',
   },
   {
-    id: 'step-by-step', label: 'Step by step', color: 'magenta',
-    hint: 'Numbered procedures, one action per step',
-    prompt: 'Present procedures as numbered steps with one action each. Say where to run each command or where to put each piece of code. End with a quick way to check that it worked.',
+    id: 'step-by-step', label: 'Passo passo', color: 'magenta',
+    hint: 'Procedure numerate, un\'azione per passaggio',
+    prompt: 'Rispondi sempre in italiano. Presenta le procedure come passaggi numerati con una sola azione ciascuno. Indica dove eseguire ogni comando o dove inserire ogni parte di codice. Chiudi con un modo rapido per verificare che funzioni.',
   },
 ]
 

@@ -45,7 +45,7 @@ Nella banda: clicca la tendina, scegli uno stile (le voci compaiono una alla vol
 | `step-by-step` | Procedure numerate, un'azione per passo |
 
 ### Cosa significa ASD-STE100 qui
-Specifica di inglese tecnico semplificato: frasi corte (max ~20 parole per i passi), una idea per frase, forma attiva, parole semplici e coerenti, niente slang o contrazioni, avvisi prima del passo. Le regole ufficiali riguardano l'inglese: se scrivi in italiano, Claude applica gli **stessi principi** (frasi corte, attivo, parole semplici). Codice, comandi e nomi di file non vengono mai modificati.
+Specifica di inglese tecnico semplificato: frasi corte (max ~20 parole per i passaggi), una idea per frase, forma attiva, parole semplici e coerenti, niente slang, avvisi prima del passaggio. Le regole ufficiali sono per l'inglese: questa mod le **adatta all'italiano**. Tutti gli stili fanno rispondere Claude **sempre in italiano**, e interfaccia e comandi sono in italiano. Codice, comandi e nomi di file non vengono mai modificati.
 
 ## Aggiungere uno stile
 

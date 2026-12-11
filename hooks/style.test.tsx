@@ -7,7 +7,7 @@ const PANE = {
   props: { hasSurvey: false, isCollapsed: false, isWorking: false, maxRows: 12, bodyColumns: 80, scroll: { offset: 0, bodyRows: 11 }, view: {} },
 } as const
 
-test('the pane shows the default style and opens the dropdown', async ($, on) => {
+test('the band shows the default style and opens the dropdown', async ($, on) => {
   on('command.register', () => ({ value: { command: 'style' } }))
   on('store.get', () => ({ value: undefined }))
   on('store.set', () => ({ value: undefined }))
